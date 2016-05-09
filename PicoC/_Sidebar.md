@@ -1,4 +1,4 @@
-[[PicoC information]]
+**[[PicoC information]]**
 
 [[Environment capabilities]]
 
