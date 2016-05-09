@@ -2,6 +2,8 @@ To run PicoC scripts one should begin by transferring plain-text C source files,
 
 These files can be executed by opening the Utilities file manager, then opening the details screen for the C source file, and pressing F4 or EXE, ou simply by pressing EXE twice from the file listing. If pressing EXE opens the file as text instead, this means you have the wrong edition of Utilities - the one without PicoC support.
 
+![The EXE option only appears in the PicoC version](https://cloud.githubusercontent.com/assets/984584/15125847/edb22fe8-1626-11e6-8f6d-add451d9cf46.png)
+
 # Debugging
 PicoC in Utilities does not offer any kind of debugging facilities. Like with native add-in development, your best bet is to stick to drawing stuff on the screen to indicate your program status as it runs.
 
