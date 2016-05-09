@@ -1,4 +1,3 @@
-# Environment capabilities
 The PicoC environment is given 128 KiB of memory, allocated on the stack of the Utilities add-in,  used for all the PicoC objects. This region contains the stack used by PicoC scripts and internal PicoC objects necessary for script execution, like symbol names.
 
 PicoC scripts can call any OS syscalls present in gbl08ma's fork of libfxcg, as long as they don't have function pointers as arguments or return values. Additionally, PicoC scripts can make use of the wide set of functions present in Utilities. These include:
@@ -11,7 +10,7 @@ From now on, we will refer to these functions as the Utilities Framework.
 
 Calls to syscalls or Utilities Framework functions do not use the 128 KiB of memory dedicated to PicoC. They will use their standard stack and heap, with Utilities Framework functions allocating stack above (or below, in terms of memory addresses) the PicoC region. This is why the whole Utilities stack can't be given to PicoC: native functions need their stack to be somewhere.
 
-## Performance considerations
+# Performance considerations
 
 PicoC program execution is at least an order of magnitude slower than native code execution. Furthermore, unlike what usually happens with compiled code and certain interpreted languages, there is no optimization whatsoever. PicoC is really not well suited to performance-critical code.
 
@@ -19,7 +18,7 @@ As PicoC is an interpreter, it needs to hold the names of all symbols in memory.
 
 Finally, to execute scripts PicoC needs to load the whole contents of the files into memory. This means there is an upper limit to the file size of a script: 64 KiB. Again, code minification would help with fitting more program in less script.
 
-## Safety considerations
+# Safety considerations
 
 PicoC does is not and does not aim to be a sandboxed environment. Sandboxing scripts would heavily limit the possibilities it offers. This means that PicoC scripts can crash the calculator just like native code, and do even more catastrophic stuff like corrupt the OS or erase the bootloader, yielding a brick.
 

@@ -1,6 +1,4 @@
-# Programming for Utilities PicoC
-
-## Standard support
+# Standard support
 
 PicoC aims to be close enough to C90 so that most programs written with this standard in mind will run without modifications - within the limitations of the Utilities implementation, namely the lack of a proper stdin/stdout/stderr or a POSIX file API.
 
@@ -10,7 +8,7 @@ Other differences from C90 are described in the following wiki page, part of the
 
 https://code.google.com/archive/p/picoc/wikis/DifferencesFromC90.wiki
 
-## Control flow
+# Control flow
 
 Unlike normal C code, where any instructions must be inside functions and execution begins in the function "main", PicoC in Utilities takes a different approach. It is configured such that the script executes from top to bottom, and any instructions outside function blocks are immediately executed. This approach is commonly seen in other scripting languages, like Python.
 
@@ -18,7 +16,7 @@ The configuration used in Utilities PicoC is similar to that described in the "I
 
 If you prefer to have a "main" function, you can still add it, placing a call to it at the bottom of the file.
 
-### Example
+## Example
 
 The following code:
 
@@ -38,7 +36,7 @@ The following code:
 
 ...will clear the screen and show "Hello" on the first line of the screen and "World" on the second line. The word "Nope" is obscured as "Hello" gets printed when the function Hello is called.
 
-## Header files
+# Header files
 
 Like with normal C code, before external functions can be used, their headers must be imported. The PicoC environment on the Prizm offers a set of virtual header files, which allow for using syscalls and Utilities Framework functions. By "virtual" we mean that the files are not actually present in the file system, and they don't exist in the traditional form. These headers are like dictionaries linking PicoC function names to native code written in C and assembly. If you want to know more, you can see how these headers are built by looking at the [src/picoc/platform/library_prizm_cpp.cpp](https://github.com/gbl08ma/utilities/blob/master/src/picoc/platform/library_prizm_cpp.cpp) file in the Utilities source code.
 
@@ -82,7 +80,7 @@ Another important note is that PicoC doesn't support default parameter values in
     // even though the last parameter defaults to 0, it must still be specified:
     mGetKey(&key, 0);
 
-## Memory management
+# Memory management
 
 As indicated above, PicoC scripts have their own 128 KiB region of memory, used for stack and other PicoC objects like symbol names. We also mentioned that, because of this, symbol names could be kept short to leave more memory available for the program to run.
 
