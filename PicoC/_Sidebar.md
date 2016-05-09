@@ -1,7 +1,7 @@
 **[[PicoC information]]**
 
-[[Environment capabilities]]
+* [[Environment capabilities]]
 
-[[Programming for Utilities PicoC]]
+* [[Programming for Utilities PicoC]]
 
-[[Running and debugging]]
+* [[Running and debugging]]
