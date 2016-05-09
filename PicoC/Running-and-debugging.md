@@ -14,7 +14,9 @@ Full terminal emulation isn't supported, which means you won't be able to use th
 
 For example, if one tries to use a undefined symbol, the following is shown:
 
-![Undefined symbol error](https://cloud.githubusercontent.com/assets/984584/15124821/af274efc-1621-11e6-83bb-46285e856168.png)
+![Undefined symbol error](https://cloud.githubusercontent.com/assets/984584/15125970/a73bb1b4-1627-11e6-9c5b-dd9ca979c583.png)
+
+In this case, the error is in file scr1.c, line 4.
 
 If a script writes to the terminal (for example, using printf), when the program finishes running the following will be shown:
 
