@@ -100,7 +100,7 @@ PicoC does not support double-width integers, which are 8 bytes wide on the Priz
 
 We worked around this PicoC limitation in two different ways:
 
-* For the ``chronometerProvider.h`` function ``setChrono``, which takes a ``long long int`` for the last two parameters, each 8-bytes integer is broken into two 4-bytes integers, so the function takes five arguments instead of three. The last two parameters are reconstructed in the following way:
+* For the ``chronoProvider.h`` function ``setChrono``, which takes a ``long long int`` for the last two parameters, each 8-bytes integer is broken into two 4-bytes integers, so the function takes five arguments instead of three. The last two parameters are reconstructed in the following way:
 ```c
 long long int realDuration = (long long int)parameter2 << 32 | parameter3;
 long long int realType = (long long int)parameter4 << 32 | parameter5;
