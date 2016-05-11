@@ -10,7 +10,12 @@ PicoC in Utilities does not offer any kind of debugging facilities. Like with na
 However, PicoC does syntax checking, and if it runs into a run-time error, like undefined symbols, it will stop and complain about it, indicating the error and the line number where the error occurred.
 
 # Output
-Full terminal emulation isn't supported, which means you won't be able to use the standard library functions for getting input and returning output - just like what happens with Prizm add-ins. However, for convenience, any output will be displayed *after the script finishes running*, or once an error occurs.
+Full terminal emulation isn't supported, which means you won't be able to use the standard library functions for getting input and returning output - just like what happens with Prizm add-ins. However, *for convenience*, output **may** be displayed *after the script finishes running*, or once an error occurs.
+
+Display of output is not guaranteed, for technical reasons to do with the memory used to store it. Output is guaranteed to be displayed correctly if, and only if:
+* The calculator does not go into standby during the execution of the script (i.e. Shift+AC/On is pressed, or the power-off timeout expires);
+* The output doesn't exceed 4096 bytes (output past this size will be dropped);
+* The system or the script doesn't modify [IL Memory](http://prizm.cemetech.net/index.php/On-chip_Memory#IL_Memory) contents during the execution of the script.
 
 For example, if one tries to use a undefined symbol, the following is shown:
 
@@ -24,4 +29,4 @@ If a script writes to the terminal (for example, using printf), when the program
 
 The "code" is the exit code of the program, which is 0 by default, and corresponds to the parameter of the `exit` function. So to exit with code 1234, one could do `exit(1234);`.
 
-This screen with the exit code and output is only shown if the script produces any terminal output, or if the exit code is not zero.
+This screen with the exit code and output is only shown if there's any output to display (subject to the conditions above), or if the exit code is not zero.
