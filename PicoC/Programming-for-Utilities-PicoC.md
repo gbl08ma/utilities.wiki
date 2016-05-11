@@ -94,6 +94,20 @@ For the tradidional standard library headers, just import them as you would do o
 #import <stdio.h>
 ```
 
+# Big integer support
+
+PicoC does not support double-width integers, which are 8 bytes wide on the Prizm and correspond to ``long long int``s in C compiled for the Prizm. Utilities makes heavy use of ``long long int``s in the chronometer functions and in other functions that deal with timestamps (in Utilities, timestamps contain the number of milliseconds since the Unix epoch, much like Java's java.util.Date type).
+
+We worked around this PicoC limitation in two different ways:
+
+* For the ``chronometerProvider.h`` function ``setChrono``, which takes a ``long long int`` for the last two parameters, each 8-bytes integer is broken into two 4-bytes integers, so the function takes five arguments instead of three. The last two parameters are reconstructed in the following way:
+```c
+long long int realDuration = (long long int)parameter2 << 32 | parameter3;
+long long int realType = (long long int)parameter4 << 32 | parameter5;
+```
+
+* For the ``timeProvider.h`` functions ``dateTimeToUEBT``, ``currentUEBT``, and ``currentUTCUEBT``, we opted for not making them available to the PicoC environment. Their functionality can be replicated on PicoC scripts by using syscalls and other ``timeProvider`` functions.
+
 # Memory management
 
 As indicated above, PicoC scripts have their own 128 KiB region of memory, used for stack and other PicoC objects like symbol names. We also mentioned that, because of this, symbol names could be kept short to leave more memory available for the program to run.
