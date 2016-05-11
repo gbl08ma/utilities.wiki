@@ -10,6 +10,8 @@ From now on, we will refer to these functions as the Utilities Framework.
 
 Calls to syscalls or Utilities Framework functions do not use the 128 KiB of memory dedicated to PicoC. They will use their standard stack and heap, with Utilities Framework functions allocating stack above (or below, in terms of memory addresses) the PicoC region. This is why the whole Utilities stack can't be given to PicoC: native functions need their stack to be somewhere.
 
+PicoC scripts can't override Utilities Framework functions or system calls; Utilities doesn't offer any kind of hook system and doesn't call PicoC scripts except when the user executes a script.
+
 # Performance considerations
 
 PicoC program execution is at least an order of magnitude slower than native code execution. Furthermore, unlike what usually happens with compiled code and certain interpreted languages, there is no optimization whatsoever. PicoC is really not well suited to performance-critical code.
